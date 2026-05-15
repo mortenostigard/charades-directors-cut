@@ -232,6 +232,9 @@ importers:
       eslint-plugin-prettier:
         specifier: ^5.5.7
         version: 5.5.7(eslint-config-prettier@10.2.0(eslint@9.39.5(jiti@2.7.0)(supports-color@11.0.0)))(eslint@9.39.5(jiti@2.7.0)(supports-color@11.0.0))(prettier@3.10.3)
+      socket.io-client:
+        specifier: ^4.8.4
+        version: 4.8.4(supports-color@11.0.0)
       tsc-alias:
         specifier: ^1.9.12
         version: 1.9.12

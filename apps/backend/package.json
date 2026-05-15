@@ -27,6 +27,7 @@
     "eslint": "^9.39.5",
     "eslint-config-prettier": "^10.2.0",
     "eslint-plugin-prettier": "^5.5.7",
+    "socket.io-client": "^4.8.4",
     "tsc-alias": "^1.9.12",
     "tsx": "^4.23.16",
     "typescript": "^6.0.3",
