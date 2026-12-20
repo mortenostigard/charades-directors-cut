@@ -23,11 +23,11 @@
     "prepare": "husky"
   },
   "dependencies": {
-    "concurrently": "^9.2.5"
+    "concurrently": "^10.1.0"
   },
   "devDependencies": {
     "husky": "^9.1.7",
-    "lint-staged": "^16.4.0",
+    "lint-staged": "^17.7.1",
     "prettier": "^3.10.3"
   },
   "lint-staged": {
