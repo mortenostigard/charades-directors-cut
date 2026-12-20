@@ -1,3 +1,14 @@
 packages:
   - 'apps/*'
   - 'packages/*'
+
+allowBuilds:
+  esbuild: true
+  sharp: true
+  unrs-resolver: true
+
+# Lets the root eslint.config.mjs resolve eslint-config-next and its plugins,
+# which are declared only in the frontend workspace.
+publicHoistPattern:
+  - '*eslint*'
+  - '@typescript-eslint/*'

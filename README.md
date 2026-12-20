@@ -18,7 +18,7 @@ charades-directors-cut/
 
 ## Tech Stack
 
-- **Framework**: [Next.js](https://nextjs.org/) 14 (App Router)
+- **Framework**: [Next.js](https://nextjs.org/) 16 (App Router)
 - **Real-time Communication**: [Socket.io](https://socket.io/)
 - **State Management**: [Zustand](https://github.com/pmndrs/zustand)
 - **Language**: [TypeScript](https://www.typescriptlang.org/)
@@ -28,7 +28,7 @@ charades-directors-cut/
 
 ## Getting Started
 
-This monorepo uses pnpm workspaces to manage dependencies and run scripts across multiple applications. The package manager is pinned via the root `packageManager` field; corepack picks it up automatically on Node ≥ 22.
+This monorepo uses pnpm workspaces to manage dependencies and run scripts across multiple applications. It runs on Node 24 (see `.nvmrc`). pnpm is pinned via the root `packageManager` field: run `corepack enable` once, or install pnpm 12 any other way and it will defer to the pinned version.
 
 ### Prerequisites
 
