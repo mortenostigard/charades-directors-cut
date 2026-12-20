@@ -15,10 +15,7 @@ export interface Player {
   name: string;
   /** Current connection status of the player */
   connectionStatus:
-    | 'connecting'
-    | 'connected'
-    | 'disconnected'
-    | 'reconnecting';
+    'connecting' | 'connected' | 'disconnected' | 'reconnecting';
   /** Timestamp when the player joined the room */
   joinedAt: number;
 }
@@ -120,12 +117,7 @@ export interface SabotageAction {
   duration: number;
   /** Category for sabotage selection and balancing */
   category:
-    | 'emotion'
-    | 'physical'
-    | 'environment'
-    | 'character'
-    | 'sensory'
-    | 'meta';
+    'emotion' | 'physical' | 'environment' | 'character' | 'sensory' | 'meta';
 }
 
 /**
