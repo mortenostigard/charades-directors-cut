@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Stack at a glance
 
-- **Monorepo**: pnpm workspaces — `apps/frontend`, `apps/backend`, `packages/shared`. Node 24 (`.nvmrc`, `engines`); pnpm pinned via `packageManager`.
+- **Monorepo**: pnpm workspaces — `apps/frontend`, `apps/backend`, `packages/shared`. Node 26 (`.nvmrc`, `engines`); pnpm pinned via `packageManager`.
 - **Frontend**: Next.js 16 (App Router, Turbopack dev), React 19, Zustand, Tailwind v4 + shadcn/ui, framer-motion
 - **Backend**: standalone Node + Socket.IO server (deployed to Render; NOT Vercel-compatible)
 - **Shared**: TypeScript types only, consumed via `@charades/shared`

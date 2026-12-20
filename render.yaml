@@ -1,14 +1,15 @@
 # Render Blueprint — https://render.com/docs/blueprint-spec
-# Deploys apps/backend as a single web service. Render reads pnpm from the
-# root packageManager field via corepack and the Node version from .nvmrc.
+# Deploys apps/backend as a single web service. Render reads the Node version
+# from .nvmrc. Node 25+ no longer bundles corepack, so pnpm is fetched with npx;
+# pnpm then switches to the exact version pinned in the root packageManager.
 
 services:
   - type: web
     name: charades-directors-cut-backend
     runtime: node
     plan: free
-    buildCommand: pnpm install --frozen-lockfile && pnpm --filter @charades/backend build
-    startCommand: pnpm --filter @charades/backend start
+    buildCommand: npx -y pnpm@12 install --frozen-lockfile && npx -y pnpm@12 --filter @charades/backend build
+    startCommand: cd apps/backend && node dist/server.js
     healthCheckPath: /health
     # Per-PR Service Preview for this service:
     # https://render.com/docs/service-previews#pull-request-previews-git-backed

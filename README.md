@@ -28,7 +28,7 @@ charades-directors-cut/
 
 ## Getting Started
 
-This monorepo uses pnpm workspaces to manage dependencies and run scripts across multiple applications. It runs on Node 24 (see `.nvmrc`). pnpm is pinned via the root `packageManager` field: run `corepack enable` once, or install pnpm 12 any other way and it will defer to the pinned version.
+This monorepo uses pnpm workspaces to manage dependencies and run scripts across multiple applications. It runs on Node 26 (see `.nvmrc`). pnpm is pinned via the root `packageManager` field. Node 26 no longer bundles corepack, so install pnpm 12 yourself (for example `npm install -g pnpm@12`); it switches to the pinned version automatically.
 
 ### Prerequisites
 
