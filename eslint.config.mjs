@@ -8,6 +8,7 @@ const eslintConfig = [
       'apps/*/dist/**',
       'apps/*/.next/**',
       'packages/*/dist/**',
+      'apps/*/coverage/**',
     ],
   },
   ...nextCoreWebVitals,
