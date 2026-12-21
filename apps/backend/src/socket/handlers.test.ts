@@ -50,6 +50,20 @@ async function startGame(socket: TypedClientSocket, roomCode: string) {
   return update;
 }
 
+// The rejected start_game marks the end of the exchange: events on one socket
+// are handled in order, so a state reply would have arrived before it.
+async function canReadGameState(socket: TypedClientSocket, roomCode: string) {
+  let received = false;
+  socket.once('game_state_update', () => {
+    received = true;
+  });
+  const rejected = waitFor(socket, 'game_error');
+  socket.emit('request_game_state');
+  socket.emit('start_game', { roomCode });
+  await rejected;
+  return received;
+}
+
 beforeAll(async () => {
   harness = await createTestServer(TIMINGS);
 });
@@ -117,6 +131,31 @@ describe('auth middleware', () => {
     expect(update.gameState.room.code).toBe(host.room.code);
     const announcement = await reconnected;
     expect(announcement.player.id).toBe(other.playerId);
+  });
+
+  it('NET-2.2 reports AUTO_REJOIN_FAILED when the room no longer exists', async () => {
+    const host = await createRoom('Host');
+    const missingRoomCode = host.room.code === '1234' ? '4321' : '1234';
+
+    const c = client({
+      playerId: host.playerId,
+      roomCode: missingRoomCode,
+      sessionToken: host.sessionToken,
+    });
+    expect((await waitFor(c, 'room_error')).code).toBe('AUTO_REJOIN_FAILED');
+  });
+
+  it("NET-2.2 a failed auto-rejoin cannot read another room's game state", async () => {
+    const outsider = await createRoom('Outsider');
+    const host = await createRoom('Host');
+
+    const c = client({
+      playerId: outsider.playerId,
+      roomCode: host.room.code,
+      sessionToken: outsider.sessionToken,
+    });
+    expect((await waitFor(c, 'room_error')).code).toBe('AUTO_REJOIN_FAILED');
+    expect(await canReadGameState(c, host.room.code)).toBe(false);
   });
 });
 
@@ -274,5 +313,16 @@ describe('leave_room', () => {
     const payload = await left;
     expect(payload.playerId).toBe(guest.playerId);
     expect(payload.room.players).toHaveLength(1);
+  });
+
+  it('ROOM-3.1 NET-2.2 stops a player who left from reading the game state', async () => {
+    const host = await createRoom('Host');
+    const guest = await joinRoom(host.room.code, 'Guest');
+    expect(await canReadGameState(guest.socket, host.room.code)).toBe(true);
+
+    const left = waitFor(host.socket, 'player_left');
+    guest.socket.emit('leave_room');
+    await left;
+    expect(await canReadGameState(guest.socket, host.room.code)).toBe(false);
   });
 });
