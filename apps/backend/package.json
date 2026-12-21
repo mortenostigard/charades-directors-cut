@@ -3,7 +3,7 @@
   "version": "0.1.0",
   "private": true,
   "engines": {
-    "node": ">=22"
+    "node": "26.x"
   },
   "scripts": {
     "dev": "tsx --tsconfig tsconfig.server.json server.ts",
@@ -16,20 +16,20 @@
   },
   "dependencies": {
     "@charades/shared": "workspace:*",
-    "socket.io": "^4.8.1"
+    "socket.io": "^4.8.4"
   },
   "devDependencies": {
-    "@types/node": "^22.19.17",
-    "@typescript-eslint/eslint-plugin": "^8.33.1",
-    "@typescript-eslint/parser": "^8.33.1",
-    "@vitest/coverage-v8": "^4.1.5",
-    "dotenv": "^17.4.2",
-    "eslint": "^9.39.4",
-    "eslint-config-prettier": "^10.1.5",
-    "eslint-plugin-prettier": "^5.4.1",
-    "tsc-alias": "^1.8.16",
-    "tsx": "^4.21.0",
+    "@types/node": "^26",
+    "@typescript-eslint/eslint-plugin": "^8.76.0",
+    "@typescript-eslint/parser": "^8.76.0",
+    "@vitest/coverage-v8": "^5.1.2",
+    "dotenv": "^18.0.10",
+    "eslint": "^9.39.5",
+    "eslint-config-prettier": "^10.2.0",
+    "eslint-plugin-prettier": "^5.5.7",
+    "tsc-alias": "^1.9.12",
+    "tsx": "^4.23.16",
     "typescript": "^6.0.3",
-    "vitest": "^4.1.5"
+    "vitest": "^5.1.2"
   }
 }

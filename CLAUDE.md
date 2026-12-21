@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Stack at a glance
 
-- **Monorepo**: pnpm workspaces — `apps/frontend`, `apps/backend`, `packages/shared`. Pinned via `packageManager` field; corepack picks it up.
+- **Monorepo**: pnpm workspaces — `apps/frontend`, `apps/backend`, `packages/shared`. Node 26 (`.nvmrc`, `engines`); pnpm pinned via `packageManager`.
 - **Frontend**: Next.js 16 (App Router, Turbopack dev), React 19, Zustand, Tailwind v4 + shadcn/ui, framer-motion
 - **Backend**: standalone Node + Socket.IO server (deployed to Render; NOT Vercel-compatible)
 - **Shared**: TypeScript types only, consumed via `@charades/shared`
@@ -31,7 +31,7 @@ Tests live next to the code they cover (e.g. `apps/backend/src/game/room-manager
 
 `packages/shared` ships TypeScript source directly — its `package.json` `types`/`exports` point at `src/index.ts`, so frontend and backend resolve types from source with no build step. The frontend's `next.config.ts` lists it under `transpilePackages` so Next/Turbopack inlines the source. The backend never imports it at runtime (all imports are type-only and elided by `tsc`).
 
-`.npmrc` at the root has `public-hoist-pattern[]=*eslint*` and `@typescript-eslint/*` so the shared root `eslint.config.mjs` can resolve `eslint-config-next` (declared only in the frontend workspace) without a phantom-dependency error. If you add new shared lint plugins, hoist them the same way or move them to the root `package.json`.
+pnpm settings live in `pnpm-workspace.yaml`: pnpm reads only auth/registry settings from `.npmrc`, ignores the `pnpm` field in `package.json`, and fails on unrecognised keys in the workspace file. Its `publicHoistPattern` hoists `*eslint*` and `@typescript-eslint/*` so the shared root `eslint.config.mjs` can resolve `eslint-config-next` (declared only in the frontend workspace) without a phantom-dependency error. If you add new shared lint plugins, hoist them the same way or move them to the root `package.json`. Packages with install scripts must be listed under `allowBuilds`. pnpm also refuses to install versions published less than a day ago, so a freshly released version may need to wait.
 
 ## Architecture
 
